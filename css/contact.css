@@ -1,0 +1,160 @@
+/* /// Contact box /// */
+
+.contact-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.82);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+
+.contact-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.contact-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 40px 36px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #000;
+  font-family: Plain;
+  font-size: 12px;
+  letter-spacing: 0.065em;
+  text-align: left;
+  transform: translateY(10px);
+  transition: transform .3s;
+}
+
+.contact-overlay.open .contact-box {
+  transform: translateY(0);
+}
+
+.contact-box h2 {
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 0.125em;
+  margin: 0 0 28px;
+}
+
+.contact-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 22px;
+  line-height: 1;
+  color: #000;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.contact-close:hover {
+  color: gray;
+}
+
+.contact-box label {
+  display: block;
+  margin-bottom: 6px;
+  color: gray;
+}
+
+.contact-box input,
+.contact-box textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 22px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid #000;
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  font-family: Plain;
+  font-size: 12px;
+  letter-spacing: 0.065em;
+  cursor: text;
+}
+
+.contact-box textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus {
+  border-bottom-color: gray;
+}
+
+.contact-box .contact-honeypot {
+  display: none;
+}
+
+.contact-send {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1px solid #000;
+  background: #000;
+  color: #fff;
+  font-family: Plain;
+  font-size: 12px;
+  letter-spacing: 0.125em;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.contact-send:hover {
+  background: #fff;
+  color: #000;
+}
+
+.contact-send:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.contact-status {
+  margin-top: 18px;
+  min-height: 14px;
+}
+
+.contact-status.error {
+  color: #a00;
+}
+
+.contact-thanks {
+  display: none;
+  padding: 20px 0 8px;
+}
+
+.contact-box.sent form {
+  display: none;
+}
+
+.contact-box.sent .contact-thanks {
+  display: block;
+}
+
+body.contact-locked {
+  overflow: hidden;
+}
+
+@media only screen and (max-width: 480px) {
+  .contact-box {
+    padding: 32px 24px 28px;
+  }
+}
